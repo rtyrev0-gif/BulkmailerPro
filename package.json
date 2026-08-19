@@ -1,0 +1,10 @@
+{
+  "name":"bulkmailerpro",
+  "version":"3.0.0",
+  "private":true,
+  "description":"BulkMailer Pro dashboard with MongoDB queue and persistent email worker",
+  "main":"server/server.js",
+  "type":"commonjs",
+  "scripts":{"start":"node server/server.js","worker":"node server/worker.js","dev":"node server/server.js"},
+  "dependencies":{"cors":"^2.8.6","dotenv":"^17.4.2","express":"^5.2.1","mongoose":"^9.9.1","nodemailer":"^7.0.6"}
+}

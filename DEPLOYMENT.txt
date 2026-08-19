@@ -1,0 +1,22 @@
+BULKMAILER PRO — DEPLOYMENT
+
+1. Extract the ZIP.
+2. Do NOT use the old .env.txt credential. Rotate it in MongoDB Atlas.
+3. Copy .env.example to .env.
+4. Fill MONGO_URI and APP_SECRET.
+5. Run: npm install
+6. Test API: npm start
+7. Test: http://localhost:3001/api/health
+8. In Vercel, add MONGO_URI and APP_SECRET as Environment Variables.
+9. Deploy the project to Vercel.
+10. Run the persistent worker on a VPS/worker service:
+      npm install
+      npm run worker
+11. Use PM2 in production if desired:
+      npm install -g pm2
+      pm2 start server/worker.js --name bulkmailer-worker
+      pm2 save
+
+IMPORTANT: Vercel is used for the dashboard/API. The persistent worker should not be an infinite loop inside a Vercel request.
+
+EMAIL SAFETY: Use only authorized sender accounts and recipients, obey provider limits, and include required unsubscribe/suppression handling for applicable campaigns.
